@@ -4,6 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lloyd Vince Angelo B. Tadeo — Portfolio</title>
+<meta name="description" content="Portfolio of Lloyd Vince Angelo B. Tadeo, Jr. Test Automation Developer and Computer Engineer: test automation, full-stack development and embedded systems.">
+<meta name="theme-color" content="#0E1626">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lloyd Vince Angelo B. Tadeo — Portfolio">
+<meta property="og:description" content="Jr. Test Automation Developer and Computer Engineer: test automation, full-stack development and embedded systems.">
+<meta property="og:url" content="https://lloydangelotadeo.github.io/My-Portfolio/">
+<meta property="og:image" content="https://lloydangelotadeo.github.io/My-Portfolio/images/profile.jpg">
+<link rel="icon" type="image/jpeg" href="images/profile.jpg">
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,19 +66,35 @@
     padding:0 24px;
   }
 
-  /* --- scroll reveal --- */
-  .reveal{
+  /* --- scroll reveal (only hides content when JavaScript can reveal it) --- */
+  .js .reveal{
     opacity:0;
     transform:translateY(16px);
     transition:opacity 0.7s ease, transform 0.7s ease;
   }
-  .reveal.is-visible{
+  .js .reveal.is-visible{
     opacity:1;
     transform:translateY(0);
   }
   @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+    .js .reveal{ opacity:1; transform:none; transition:none; }
   }
+
+  /* --- keyboard access --- */
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    background:var(--amber);
+    color:var(--navy);
+    padding:10px 16px;
+    border-radius:6px;
+    font-weight:600;
+    z-index:100;
+  }
+  .skip-link:focus{ left:12px; top:12px; }
+  section[id]{ scroll-margin-top:80px; }
 
   /* --- eyebrow / section labels --- */
   .eyebrow{
@@ -214,10 +239,10 @@
     height:22px;
     border-color:var(--amber);
   }
-  .frame::before{ top:0; left:0; border-top:2px solid; border-left:2px solid; }
-  .frame::after{ top:0; right:0; border-top:2px solid; border-right:2px solid; }
-  .frame .c2::before{ bottom:0; left:0; border-bottom:2px solid; border-left:2px solid; }
-  .frame .c2::after{ bottom:0; right:0; border-bottom:2px solid; border-right:2px solid; }
+  .frame::before{ top:0; left:0; border-top:2px solid var(--amber); border-left:2px solid var(--amber); }
+  .frame::after{ top:0; right:0; border-top:2px solid var(--amber); border-right:2px solid var(--amber); }
+  .frame .c2::before{ bottom:0; left:0; border-bottom:2px solid var(--amber); border-left:2px solid var(--amber); }
+  .frame .c2::after{ bottom:0; right:0; border-bottom:2px solid var(--amber); border-right:2px solid var(--amber); }
   .frame img{
     width:240px;
     height:288px;
@@ -280,9 +305,24 @@
     color:var(--ink-soft);
     line-height:2.1;
   }
-  .about-card .k{ color:var(--blue); display:inline-block; width:64px; }
+  .about-card p{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    column-gap:8px;
+    line-height:1.6;
+    padding:5px 0;
+  }
+  .about-card .k{ color:var(--blue); }
 
   /* --- experience --- */
+  .exp-stack{ display:flex; flex-direction:column; gap:24px; }
+  .exp-meta{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+  .exp-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .exp-card .chip-row{ margin-top:22px; }
   .exp-card{
     border:1px solid var(--line);
     border-radius:10px;
@@ -340,8 +380,8 @@
   /* --- skills --- */
   .skills-grid{
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:32px;
+    grid-template-columns:1fr 1fr;
+    gap:40px 32px;
   }
   .skills-grid h4{ font-size:18px; margin-bottom:16px; }
   .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
@@ -387,6 +427,7 @@
     box-shadow:0 20px 40px -20px rgba(17,22,29,0.25);
     border-color:rgba(54,103,194,0.35);
   }
+  .module-card.featured{ grid-column:1 / -1; }
   .status-line{
     display:flex;
     align-items:center;
@@ -459,18 +500,33 @@
     .header-inner{ justify-content:center; text-align:center; }
     nav{ gap:18px; flex-wrap:wrap; justify-content:center; }
   }
+  @media (max-width: 560px){
+    /* keep the sticky header short on phones */
+    .header-inner{ gap:8px; padding:10px 16px; }
+    .brand{ gap:10px; }
+    .brand img{ width:36px; height:36px; }
+    .brand-role{ display:none; }
+    nav{ gap:14px; }
+    .nav-link{ font-size:12px; }
+    .hero h2{ font-size:34px; }
+    .exp-card, .module-card{ padding:22px; }
+    .contact-row{ flex-direction:column; align-items:flex-start; gap:4px; overflow-wrap:anywhere; }
+    section[id]{ scroll-margin-top:100px; }
+  }
 </style>
 </head>
 <body>
+
+<a href="#about" class="skip-link">Skip to content</a>
 
 <!-- Header -->
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img src="images/profile.png" alt="Photo of Lloyd Vince Angelo B. Tadeo">
+      <img src="images/profile.jpg" alt="" width="52" height="52">
       <div>
         <p class="brand-name">Lloyd Vince Angelo B. Tadeo</p>
-        <p class="brand-role">Computer Engineer — Full Stack Development &amp; Hardware and Network Troubleshooting and Maintenance</p>
+        <p class="brand-role">Jr. Test Automation Developer · Computer Engineer</p>
       </div>
     </div>
     <nav>
@@ -489,7 +545,7 @@
     <div>
       <span class="eyebrow on-dark">system.identity</span>
       <h2>I build interfaces<br>on top of circuits.</h2>
-      <p>Computer Engineer full-stack development, grounded in hands-on experience wiring the hardware underneath it as well as maintenance and troubleshooting.</p>
+      <p>Jr. Test Automation Developer and Computer Engineer. I automate browser tests, with a full-stack development background and hands-on experience maintaining the hardware and networks underneath.</p>
       <div class="hero-ctas">
         <a href="#projects" class="btn-solid">View projects</a>
         <a href="#contact" class="btn-outline">Get in touch</a>
@@ -498,7 +554,7 @@
 
     <div class="frame">
       <div class="c2"></div>
-      <img src="images/profile.png" alt="Lloyd Vince Angelo B. Tadeo">
+      <img src="images/profile.jpg" alt="Lloyd Vince Angelo B. Tadeo" width="240" height="288">
     </div>
   </div>
 </section>
@@ -514,16 +570,18 @@
 
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm a Computer Engineer graduate from Saint Mary's University in Bayombong, Nueva Vizcaya, with a strong interest in software development — particularly full stack web application development.</p>
-        <p>I enjoy building clean, user-focused interfaces and translating ideas into functional, responsive applications, and continuously exploring new technologies.</p>
+        <p>I'm a Computer Engineering graduate from Saint Mary's University in Bayombong, Nueva Vizcaya, now working as a Jr. Test Automation Developer. I check how software actually behaves, including the edge cases, rather than assume it's correct.</p>
+        <p>My background is in full-stack web development. I enjoy building clean, responsive applications, and knowing how they're put together helps me find where and why they break.</p>
         <p>I'm equally drawn to the hardware side of engineering, and I try to bring the same creativity, efficiency, and attention to detail to every project — whether it's a browser tab or a breadboard.</p>
       </div>
 
       <div class="about-card">
-        <p><span class="k">school</span>Saint Mary's University</p>
-        <p><span class="k">degree</span>B.S. Computer Engineering</p>
-        <p><span class="k">focus</span>Full-stack -> Network and Hardware Engineering</p>
-        <p><span class="k">also</span>Embedded systems</p>
+        <p><span class="k">role</span><span>Jr. Test Automation Developer 1</span></p>
+        <p><span class="k">school</span><span>Saint Mary's University</span></p>
+        <p><span class="k">degree</span><span>B.S. Computer Engineering, 2025</span></p>
+        <p><span class="k">honors</span><span>Academic Distinction · Likha Award</span></p>
+        <p><span class="k">focus</span><span>Test automation · Full-stack</span></p>
+        <p><span class="k">also</span><span>Embedded systems · Networks &amp; hardware</span></p>
       </div>
     </div>
   </section>
@@ -532,22 +590,54 @@
   <section id="experience" class="content-section reveal">
     <span class="rail-node"></span>
     <span class="eyebrow">experience</span>
-    <h3>Where I work</h3>
+    <h3>Where I've worked</h3>
 
-    <div class="exp-card">
-      <div class="exp-head">
-        <div>
-          <h4>ICT Technical Staff</h4>
-          <p class="exp-office">DENR — PENRO Nueva Vizcaya</p>
+    <div class="exp-stack">
+      <article class="exp-card">
+        <div class="exp-head">
+          <div>
+            <h4>Jr. Test Automation Developer 1</h4>
+            <p class="exp-office">Private company</p>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Dec 2026 – present</span>
+            <span class="exp-tag">current</span>
+          </div>
         </div>
-        <span class="exp-tag">current</span>
-      </div>
-      <p class="exp-note">Also handling the responsibilities of the office's ISA II role for the past 4 months, following a staffing gap left by the previous ISA II's resignation.</p>
-      <ul class="exp-list">
-        <li>System development — building and maintaining internal systems, including AEGIS.</li>
-        <li>Network maintenance — keeping office network infrastructure running and resolving connectivity issues.</li>
-        <li>Systems &amp; equipment maintenance — diagnosing and troubleshooting hardware and software issues across office equipment.</li>
-      </ul>
+        <p class="exp-note">Building automated browser tests for web applications with Robot Framework, Playwright and Python.</p>
+        <ul class="exp-list">
+          <li>Test scripts — write and maintain automated UI tests built on reusable keywords, locators and test data.</li>
+          <li>Automation design — keep environment and browser settings in configuration, so one suite runs across multiple environments.</li>
+          <li>Test runs and defect reporting — execute suites, check results through logs and reports, and report the bugs they surface.</li>
+          <li>Demos and documentation — present the automation and explain the design decisions behind it.</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">Robot Framework</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">Python</span>
+          <span class="chip">YAML</span>
+          <span class="chip">GitLab</span>
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-head">
+          <div>
+            <h4>ICT Technical Staff</h4>
+            <p class="exp-office">DENR — PENRO Nueva Vizcaya</p>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Feb 2026 – Dec 2026</span>
+          </div>
+        </div>
+        <p class="exp-note">Also took on the office's Information Systems Analyst II responsibilities after the previous analyst resigned.</p>
+        <ul class="exp-list">
+          <li>System development — built and maintained internal Node.js-based systems, including AEGIS.</li>
+          <li>Testing and debugging — verified systems before and after deployment, and traced backend and database issues to their root cause.</li>
+          <li>Network maintenance — kept office network infrastructure running and resolved connectivity issues.</li>
+          <li>Systems &amp; equipment maintenance — diagnosed and troubleshot hardware and software issues across office equipment.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -559,29 +649,42 @@
 
     <div class="skills-grid">
       <div>
-        <h4>Programming</h4>
+        <h4>Testing &amp; automation</h4>
         <div class="chip-row">
-          <span class="chip">C#</span>
-          <span class="chip">C++</span>
-          <span class="chip">Python</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">HTML</span>
-          <span class="chip">SQL</span>
-          <span class="chip">PHP</span>
+          <span class="chip">Robot Framework</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">UI test automation</span>
+          <span class="chip">Manual testing</span>
+          <span class="chip">Root-cause analysis</span>
         </div>
       </div>
       <div>
-        <h4>Hardware</h4>
+        <h4>Programming</h4>
+        <div class="chip-row">
+          <span class="chip">Python</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">C#</span>
+          <span class="chip">C++</span>
+          <span class="chip">PHP</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">HTML / CSS</span>
+          <span class="chip">SQL / MySQL</span>
+        </div>
+      </div>
+      <div>
+        <h4>Hardware &amp; networks</h4>
         <div class="chip-row">
           <span class="chip">Arduino</span>
           <span class="chip">Raspberry Pi</span>
           <span class="chip">Troubleshooting</span>
+          <span class="chip">Network maintenance</span>
         </div>
       </div>
       <div>
         <h4>Tools</h4>
         <div class="chip-row">
           <span class="chip">Git / GitHub</span>
+          <span class="chip">GitLab</span>
           <span class="chip">MATLAB / Multisim</span>
           <span class="chip">AI-assisted development</span>
         </div>
@@ -596,6 +699,18 @@
     <h3>Selected work</h3>
 
     <div class="projects-grid">
+      <div class="module-card featured">
+        <div class="status-line">
+          <span class="status-dot"></span>
+          <span>deployed · digital signage</span>
+        </div>
+        <h4>AEGIS</h4>
+        <p>An Announcements, Editorial and General Information System currently deployed at the Provincial Environment and Natural Resources Office (PENRO), Nueva Vizcaya — a content-managed display combining notices, news, an events calendar, environmental monitoring, and posters in one dashboard. The link below is a public demo version.</p>
+        <a href="https://lloydangelotadeo.github.io/AEGIS-Announcements-Editorial-and-General-Information-System-/" target="_blank" rel="noopener noreferrer" class="project-link">
+          View demo <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
       <div class="module-card">
         <div class="status-line">
           <span class="status-dot"></span>
@@ -619,18 +734,6 @@
           View project <span aria-hidden="true">→</span>
         </a>
       </div>
-
-      <div class="module-card">
-        <div class="status-line">
-          <span class="status-dot"></span>
-          <span>deployed · digital signage</span>
-        </div>
-        <h4>AEGIS</h4>
-        <p>An Announcements, Editorial and General Information System currently deployed at the Provincial Environment and Natural Resources Office (PENRO), Nueva Vizcaya — a content-managed display combining notices, news, an events calendar, environmental monitoring, and posters in one dashboard. The link below is a public demo version.</p>
-        <a href="https://lloydangelotadeo.github.io/AEGIS-Announcements-Editorial-and-General-Information-System-/" target="_blank" rel="noopener noreferrer" class="project-link">
-          View demo <span aria-hidden="true">→</span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -643,7 +746,7 @@
     <div class="contact-copy">
       <span class="eyebrow on-dark">contact</span>
       <h3>Let's build something.</h3>
-      <p>I'm looking for opportunities in software development, with a strong focus on full-stack engineering and hardware/network troubleshooting and maintenance. Reach out any of these ways.</p>
+      <p>Happy to connect about test automation, full-stack development, or hardware and network projects. Reach out any of these ways.</p>
     </div>
 
     <div class="contact-list">
@@ -658,21 +761,27 @@
       </a>
     </div>
   </div>
-  <p class="footnote">© 2026 Lloyd Vince Angelo B. Tadeo</p>
+  <p class="footnote">© <span id="year">2026</span> Lloyd Vince Angelo B. Tadeo</p>
 </section>
 
 <script>
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        var node = entry.target.querySelector('.rail-node');
-        if (node) node.classList.add('is-lit');
-      }
-    });
-  }, { threshold: 0.2 });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          var node = entry.target.querySelector('.rail-node');
+          if (node) node.classList.add('is-lit');
+          io.unobserve(entry.target);
+        }
+      });
+    // a ratio threshold can never be met by a section much taller than the screen
+    }, { threshold: 0, rootMargin: '0px 0px -80px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
 </script>
 
 </body>
